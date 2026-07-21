@@ -50,6 +50,5 @@ lerna-debug.log*
 # crxssd: local-only design docs + heavy raw source models + SDD scratch
 /docs
 /.superpowers
-/public/models/base_basic_pbr.glb
-/public/models/base_basic_shaded.glb
+/public/models/*
 /.claude
