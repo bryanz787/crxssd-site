@@ -1,5 +1,54 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# build output
+/dist
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+*.tsbuildinfo
+
+# logs & debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+*.log
+
+# misc
+.DS_Store
+*.pem
+*.key
+*.crt
+*.cert
+.env*
+!.env.example
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# turbo
+.turbo
+
+# crxssd: local-only design docs + heavy raw source models + SDD scratch
 /docs
-.env
-public/assets/base_basic_pbr.glb
-public/assets/base_basic_shaded.glb
-public/images/crxssd_chrome.png
+/.superpowers
+/public/models/*
+/.claude
