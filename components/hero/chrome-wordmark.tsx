@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useMemo, useRef } from 'react'
-import * as THREE from 'three'
+import { Group, MathUtils, Mesh, MeshStandardMaterial } from 'three'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { useGLTF, Center } from '@react-three/drei'
 import CustomShaderMaterial from 'three-custom-shader-material'
@@ -11,9 +11,9 @@ const MAX_TILT = 0.314 // ~18°
 
 export function ChromeWordmark({ onReady }: { onReady: () => void }) {
   const { nodes } = useGLTF('/models/crxssd.glb')
-  const geometry = (nodes.model as THREE.Mesh).geometry
-  const group = useRef<THREE.Group>(null)
-  const mesh = useRef<THREE.Mesh>(null)
+  const geometry = (nodes.model as Mesh).geometry
+  const group = useRef<Group>(null)
+  const mesh = useRef<Mesh>(null)
   const uniforms = useMemo(() => makeLiquidUniforms(), [])
   const hoverTarget = useRef(0)
   const reduce = useReducedMotion()
@@ -45,11 +45,11 @@ export function ChromeWordmark({ onReady }: { onReady: () => void }) {
       return
     }
     uniforms.uTime.value = state.clock.elapsedTime
-    uniforms.uHover.value = THREE.MathUtils.damp(uniforms.uHover.value, hoverTarget.current, 4, delta)
+    uniforms.uHover.value = MathUtils.damp(uniforms.uHover.value, hoverTarget.current, 4, delta)
     const g = group.current
     if (g) {
-      g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, state.pointer.x * MAX_TILT, 0.06)
-      g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, -state.pointer.y * MAX_TILT, 0.06)
+      g.rotation.y = MathUtils.lerp(g.rotation.y, state.pointer.x * MAX_TILT, 0.06)
+      g.rotation.x = MathUtils.lerp(g.rotation.x, -state.pointer.y * MAX_TILT, 0.06)
     }
   })
 
@@ -58,7 +58,7 @@ export function ChromeWordmark({ onReady }: { onReady: () => void }) {
       <Center>
         <mesh ref={mesh} geometry={geometry} scale={1.15} onPointerMove={onMove} onPointerOut={onLeave}>
           <CustomShaderMaterial
-            baseMaterial={THREE.MeshStandardMaterial}
+            baseMaterial={MeshStandardMaterial}
             vertexShader={LIQUID_VERTEX}
             uniforms={uniforms}
             color="#ffffff"

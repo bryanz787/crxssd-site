@@ -1,14 +1,14 @@
-import * as THREE from 'three'
+import { Vector3 } from 'three'
 
 export type LiquidUniforms = {
   uTime: { value: number }
-  uCursor: { value: THREE.Vector3 }
+  uCursor: { value: Vector3 }
   uHover: { value: number }
 }
 
 export const makeLiquidUniforms = (): LiquidUniforms => ({
   uTime: { value: 0 },
-  uCursor: { value: new THREE.Vector3(999, 999, 999) },
+  uCursor: { value: new Vector3(999, 999, 999) },
   uHover: { value: 0 },
 })
 
