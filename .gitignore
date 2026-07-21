@@ -2,6 +2,7 @@
 /node_modules
 /.pnp
 .pnp.*
+package-lock.json
 
 # next.js
 /.next/
@@ -31,3 +32,4 @@ yarn-error.log*
 /.superpowers
 /public/models/base_basic_pbr.glb
 /public/models/base_basic_shaded.glb
+/.claude
