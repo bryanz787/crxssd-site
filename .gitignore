@@ -2,7 +2,6 @@
 /node_modules
 /.pnp
 .pnp.*
-package-lock.json
 yarn.lock
 pnpm-lock.yaml
 bun.lockb
@@ -51,4 +50,5 @@ lerna-debug.log*
 /docs
 /.superpowers
 /public/models/*
+!/public/models/crxssd.glb
 /.claude
