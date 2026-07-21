@@ -30,7 +30,8 @@ export function ChromeWordmark({ onReady }: { onReady: () => void }) {
   const onMove = (e: ThreeEvent<PointerEvent>) => {
     if (!mesh.current) return
     // world hit point -> local space (matches raw `position` in the shader)
-    uniforms.uCursor.value.copy(mesh.current.worldToLocal(e.point.clone()))
+    uniforms.uCursor.value.copy(e.point)
+    mesh.current.worldToLocal(uniforms.uCursor.value)
     hoverTarget.current = 1
   }
   const onLeave = () => { hoverTarget.current = 0 }
