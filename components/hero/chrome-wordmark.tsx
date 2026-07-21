@@ -45,7 +45,7 @@ export function ChromeWordmark({ onReady }: { onReady: () => void }) {
       return
     }
     uniforms.uTime.value = state.clock.elapsedTime
-    uniforms.uHover.value = MathUtils.damp(uniforms.uHover.value, hoverTarget.current, 4, delta)
+    uniforms.uHover.value = MathUtils.damp(uniforms.uHover.value, hoverTarget.current, 2.5, delta)
     const g = group.current
     if (g) {
       g.rotation.y = MathUtils.lerp(g.rotation.y, state.pointer.x * MAX_TILT, 0.06)
@@ -63,8 +63,8 @@ export function ChromeWordmark({ onReady }: { onReady: () => void }) {
             uniforms={uniforms}
             color="#ffffff"
             metalness={1}
-            roughness={0.08}
-            envMapIntensity={1.4}
+            roughness={0.11}
+            envMapIntensity={1.8}
           />
         </mesh>
       </Center>

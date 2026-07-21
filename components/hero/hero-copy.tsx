@@ -13,7 +13,7 @@ export function HeroCopy() {
       animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
       transition={reduce ? { duration: 0 } : { duration: 1.1, ease: 'easeOut', delay: 0.4 }}
     >
-      underground events
+      coming soon
     </motion.p>
   )
 }

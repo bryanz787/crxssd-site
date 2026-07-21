@@ -48,9 +48,9 @@ void main() {
   p += normal * churn * 0.015;
   // cursor repulsion: push surface away from the projected cursor point
   float d = distance(position, uCursor);
-  float falloff = 1.0 - smoothstep(0.0, 0.45, d);
+  float falloff = 1.0 - smoothstep(0.0, 0.55, d);
   vec3 away = normalize(position - uCursor + 1e-4);
-  p += away * falloff * uHover * 0.18;
+  p += away * falloff * falloff * uHover * 0.08;
   csm_Position = p;
 }
 `
