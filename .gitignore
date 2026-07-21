@@ -1,0 +1,5 @@
+/docs
+.env
+public/assets/base_basic_pbr.glb
+public/assets/base_basic_shaded.glb
+public/images/crxssd_chrome.png
