@@ -14,7 +14,7 @@ export function ChromeWordmark({ onReady }: { onReady: () => void }) {
   const geometry = (nodes.model as THREE.Mesh).geometry
   const group = useRef<THREE.Group>(null)
   const mesh = useRef<THREE.Mesh>(null)
-  const uniforms = useMemo(makeLiquidUniforms, [])
+  const uniforms = useMemo(() => makeLiquidUniforms(), [])
   const hoverTarget = useRef(0)
   const reduce = useReducedMotion()
   const visible = useRef(true)
