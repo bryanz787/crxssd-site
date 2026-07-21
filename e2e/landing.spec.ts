@@ -17,3 +17,16 @@ test('hero canvas mounts without console errors', async ({ page }) => {
   await page.waitForTimeout(1500) // let the model load + first frames run
   expect(errors, errors.join('\n')).toEqual([])
 })
+
+test.describe('reduced motion', () => {
+  test.use({ colorScheme: 'dark' })
+  test('respects prefers-reduced-motion (no console errors)', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    await page.goto('/')
+    await expect(page.getByText(/underground events/i)).toBeVisible()
+    await expect(page.locator('canvas')).toBeVisible({ timeout: 15_000 })
+    expect(errors, errors.join('\n')).toEqual([])
+  })
+})

@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { useGLTF, Center } from '@react-three/drei'
 import CustomShaderMaterial from 'three-custom-shader-material'
+import { useReducedMotion } from 'motion/react'
 import { LIQUID_VERTEX, makeLiquidUniforms } from './liquid-shader'
 
 const MAX_TILT = 0.314 // ~18°
@@ -15,8 +16,16 @@ export function ChromeWordmark({ onReady }: { onReady: () => void }) {
   const mesh = useRef<THREE.Mesh>(null)
   const uniforms = useMemo(makeLiquidUniforms, [])
   const hoverTarget = useRef(0)
+  const reduce = useReducedMotion()
+  const visible = useRef(true)
 
   useEffect(() => { onReady() }, [onReady])
+
+  useEffect(() => {
+    const onVis = () => { visible.current = document.visibilityState === 'visible' }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [])
 
   const onMove = (e: ThreeEvent<PointerEvent>) => {
     if (!mesh.current) return
@@ -26,7 +35,14 @@ export function ChromeWordmark({ onReady }: { onReady: () => void }) {
   }
   const onLeave = () => { hoverTarget.current = 0 }
 
+  // ponytail: full-viewport hero → tab-visibility pause is the real win; IntersectionObserver offscreen-pause is deferred until there's scroll content.
   useFrame((state, delta) => {
+    if (!visible.current) return          // pause work when tab hidden
+    if (reduce) {                         // hold a still, readable pose
+      uniforms.uTime.value = 0
+      uniforms.uHover.value = 0
+      return
+    }
     uniforms.uTime.value = state.clock.elapsedTime
     uniforms.uHover.value = THREE.MathUtils.damp(uniforms.uHover.value, hoverTarget.current, 4, delta)
     const g = group.current
